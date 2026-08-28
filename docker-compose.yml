@@ -1,0 +1,24 @@
+# Optional: production-style local infra (Postgres + pgvector, Redis).
+# The MVP backend runs fine without this (SQLite by default) — use this
+# when you want to point DATABASE_URL at real Postgres.
+version: "3.8"
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: bugintel
+      POSTGRES_PASSWORD: bugintel
+      POSTGRES_DB: bugintel
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata:
